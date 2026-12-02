@@ -1,0 +1,186 @@
+/* Shared layout for the inner pages (Admin Works, Designs, Book a Call).
+   Same board, cards and materials as the Home page; the Home page keeps its own
+   inline styles, this file only carries what the inner pages need. */
+
+body, body.ds-root { margin: 0; background: var(--espresso); overflow-x: hidden; }
+.ds-frame { width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; grid-template-columns: minmax(0, 1fr); position: relative; overflow: hidden; }
+.ds-frame > * { min-width: 0; }
+
+/* ---------- Page header card ---------- */
+.pagehead { padding: 26px 40px 120px; text-align: center; background: linear-gradient(180deg, var(--cream) 40%, color-mix(in srgb, var(--blush) 30%, var(--cream))); }
+.pagehead .ds-nav { position: relative; z-index: 3; text-align: left; }
+.pagehead .ds-nav a[aria-current="page"] { color: var(--wine); }
+.pagehead .titlewrap { position: relative; margin: 54px auto 0; display: inline-block; }
+.pagehead .title { position: relative; z-index: 1; margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; color: var(--mocha); font-size: min(150px, 11vw); line-height: .85; letter-spacing: 0; }
+/* keep the big title clear of the stamp in the top-right corner on desktop */
+@media (min-width: 901px) { .pagehead .titlewrap { max-width: calc(100% - 2 * 170px); } }
+.pagehead .title .ghost { position: absolute; left: 10px; right: -10px; top: -10px; z-index: -1; opacity: .55; }
+.pagehead .ds-pill--caps { position: relative; z-index: 2; margin-top: 22px; font-size: 18px; letter-spacing: .06em; transform: rotate(-1.5deg); }
+.pagehead .intro { position: relative; z-index: 2; max-width: 620px; margin: 22px auto 0; font-size: 18px; line-height: 1.5; color: var(--espresso); }
+.pagehead .stampbox { position: absolute; right: 34px; top: 70px; z-index: 3; }
+.pagehead .ds-sticker { position: absolute; left: 40px; bottom: 60px; z-index: 3; }
+.pagehead .dunes { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; }
+.pagehead .dunes svg { display: block; width: 100%; height: 130px; }
+.pagehead .dunes .far { fill: color-mix(in srgb, var(--blush) 55%, var(--cream)); }
+.pagehead .dunes .mid { fill: color-mix(in srgb, var(--blush) 80%, var(--cream)); }
+.pagehead .dunes .near { fill: color-mix(in srgb, var(--latte) 55%, var(--blush)); }
+
+/* ---------- Work-sample sections (same look as the Home case study) ---------- */
+.case .ds-label-strip { font-size: 13px; }
+.case .case-stamp { position: absolute; right: 40px; top: 40px; }
+.case .block { margin-top: 28px; }
+.case .block:first-of-type { margin-top: 8px; }
+.case .row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; margin-top: 14px; align-items: center; }
+.case .flip { grid-template-columns: 1.6fr 1fr; }
+.case .ds-index p + p { margin-top: 0; }
+/* index cards: roomier side margins and centred lines (top stays put so text sits on the ruled lines) */
+.case .ds-index { padding: 26px 36px 18px; text-align: center; }
+.case .ds-index__head { left: 0; right: 0; text-align: center; }
+.case .ds-snapshot .ds-ba, .case .ds-snapshot .shot { height: 190px; }
+.case .shot { position: relative; }
+.case .shot .ds-photo { position: absolute; inset: 0; border-radius: 1px; }
+.case .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 16px; align-items: center; }
+.case .trio .ds-snapshot .shot { height: 150px; }
+.case .why { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--rosewood); font-style: italic; }
+.case .skills { margin-top: 12px; }
+/* two-up grid of service cards (Meetings & travel, Your right hand) */
+.case .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 40px; }
+.case .duo .block { display: flex; flex-direction: column; margin-top: 24px; }
+.case .duo .ds-index { margin-top: 14px; flex: 1; }
+.case .duo .ds-label-strip { align-self: flex-start; }
+.case .discretion { max-width: 360px; margin: 34px auto 6px; }
+.case .discretion p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
+
+/* ---------- Design collection (every design, grouped) ---------- */
+.groups .group { margin-top: 34px; }
+.groups .group .ds-tile__text { margin: 10px 0 0; }
+.wall { --cols: 4; --gx: 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 30px var(--gx); margin-top: 22px; }
+.wall.wall--wide { --cols: 2; }
+.wall.wall--video { --cols: 2; max-width: 620px; margin-left: auto; margin-right: auto; }
+.wall .snap { display: block; margin: 0; flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); min-width: 0; box-sizing: border-box; }
+/* Designs page: intro card and design collection sit together with no gap */
+.joined-top { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.joined-top + .joined-bottom { margin-top: -20px; border-top-left-radius: 0; border-top-right-radius: 0; }
+@media (max-width: 600px) { .joined-top + .joined-bottom { margin-top: -16px; } }
+
+/* Fillers for the space beside a short last row (placed by js/site.js) */
+.group { position: relative; }
+.deco { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 1; }
+.deco > * { display: none !important; }
+.deco > .is-shown { display: flex !important; }
+.deco-stack { flex-direction: column; align-items: center; gap: 14px; }
+.deco .ds-doodle { position: relative; transform: scale(1.3); margin: 10px; }
+.deco-note { display: block; max-width: 210px; padding: 34px 22px 24px; text-align: center; }
+.deco-note .ds-hand { font-size: 27px; }
+.deco-stack > .ds-hand, .deco-hand { font-size: 27px; }
+.deco .ds-sticker { font-size: 19px; padding: 10px 18px; }
+.deco-note .ds-pin { top: 4px; left: 50%; margin-left: -11px; }
+.deco-hand { max-width: 190px; text-align: center; font-size: 25px; color: var(--wine); transform: rotate(-4deg); }
+.deco .ds-sticker { max-width: 200px; text-align: center; white-space: normal; }
+.wall .snap:nth-child(odd) { transform: rotate(-1.2deg); }
+.wall .snap:nth-child(even) { transform: rotate(1deg); }
+.wall .snap img, .wall .snap video { display: block; width: 100%; height: auto; border-radius: 6px; }
+.wall .snap img { cursor: zoom-in; transition: transform .25s ease; }
+.wall .snap img:hover { transform: scale(1.02); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 900px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: color-mix(in srgb, var(--espresso) 82%, transparent); }
+.lightbox img { display: block; max-width: min(92vw, 900px); max-height: 86vh; width: auto; height: auto; border-radius: 8px; background: var(--cream); box-shadow: 0 20px 50px -20px #000; }
+.lightbox .close { position: absolute; top: -16px; right: -16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--cream); color: var(--espresso); font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 6px 14px -6px #000; }
+@media (prefers-reduced-motion: reduce) { .wall .snap img { transition: none; } }
+
+/* ---------- Design gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; margin-top: 22px; }
+.gallery .tile { position: relative; }
+.gallery .tile .ds-num { position: absolute; left: -8px; top: -14px; z-index: 2; font-size: 46px; }
+.gallery .tile:nth-child(odd) .snap { transform: rotate(-1.5deg); }
+.gallery .tile:nth-child(even) .snap { transform: rotate(1.4deg); }
+.snap { position: relative; background: var(--cream); padding: 6px; box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--espresso) 70%, transparent); border-radius: 4px; }
+.snap .ds-washi { width: 64px; height: 18px; top: -8px; left: 50%; margin-left: -32px; transform: rotate(-3deg); }
+.snap .ds-photo { height: 210px; border-radius: 12px; }
+.gallery .tall .snap .ds-photo { height: 300px; }
+.gallery .snap .ds-photo { height: 340px; }
+.gallery .snap.is-fit .ds-photo { border-radius: 6px; }
+.gallery .wide { grid-column: span 2; }
+.gallery .ds-tile__label { margin-top: 14px; }
+.lines { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.45; color: var(--espresso); }
+.lines li:nth-child(even) { padding-left: 1.6em; }
+.lines em { color: var(--rosewood); }
+
+/* lined paper: text starts well right of the red margin line (same as Home's Who am I) */
+.ds-card.ds-paper-lined { padding-left: 64px; }
+
+/* ---------- Split card: text + sticky note ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.split .ds-sticky { max-width: 280px; justify-self: center; }
+.split .ds-sticky .ds-hand { font-size: 24px; line-height: 1.25; }
+
+/* ---------- Call to action (same as the Home "Ready for the next level?" card) ---------- */
+.cta { text-align: center; background: var(--mocha); color: var(--cream); padding-top: 44px; padding-bottom: 44px; }
+.cta .ds-card__title { color: var(--cream); display: table; margin: 0 auto 20px; }
+.cta .ds-card__body { max-width: 560px; margin: 0 auto 14px; color: var(--cream); font-size: 17px; }
+.cta .ds-card__more i { background: var(--cream); }
+.cta .ds-check { text-align: left; display: inline-block; color: var(--cream); font-size: 16px; }
+.cta .ds-check li::before { color: var(--cream); }
+.cta .ds-social a { color: var(--cream); }
+.cta .ds-btn { margin: 18px 0 16px; }
+.cta .stampbox { position: absolute; right: 22px; top: 18px; z-index: 3; }
+.cta .ghostcta { position: absolute; left: -10px; right: -10px; bottom: -18px; font-family: var(--font-display); font-size: 120px; line-height: .8; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--cream) 25%, transparent); pointer-events: none; }
+.cta .ds-sticker { position: absolute; left: 30px; bottom: 96px; z-index: 2; }
+
+/* ---------- Footer ---------- */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 6px 8px 4px; font-family: var(--font-caps); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--latte); }
+.foot a { color: var(--cream); text-decoration: none; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1140px) { .ds-frame { padding: 20px; } }
+@media (max-width: 900px) {
+  .ds-frame { padding: 14px; gap: 16px; }
+  .ds-card { padding: 24px 20px; }
+  .ds-card__title { font-size: 40px; }
+  .pagehead { padding: 20px 18px 110px; }
+  .pagehead .ds-nav { flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 12px; }
+  .pagehead .titlewrap { margin-top: 70px; }
+  .pagehead .title { font-size: min(110px, 17vw); }
+  .pagehead .stampbox { right: 50%; margin-right: -56px; top: 64px; transform: scale(.55); transform-origin: top center; }
+  .pagehead .titlewrap { margin-top: 100px; }
+  .pagehead .ds-sticker { left: 50%; transform: translateX(-50%) rotate(-4deg); bottom: 44px; }
+  .pagehead .intro { font-size: 16px; }
+  .pagehead .ds-pill--caps { font-size: 14px; padding: 10px 22px; }
+  .pagehead .title .ghost { left: 6px; right: -6px; top: -6px; }
+  .case .row, .case .flip { grid-template-columns: 1fr; gap: 22px; }
+  .case .flip > .ds-snapshot { order: 2; }
+  .case .case-stamp { top: 22px; right: 18px; font-size: 16px; }
+  .case > .ds-card__body { padding-right: 90px; }
+  .case .trio { grid-template-columns: 1fr; gap: 30px; }
+  .case .duo { grid-template-columns: 1fr; }
+  .case .ds-index { padding-left: 22px; padding-right: 22px; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .wall { --cols: 3; }
+  .gallery .wide { grid-column: span 2; }
+  .split, .intake { grid-template-columns: 1fr; gap: 28px; }
+  .ds-card.ds-paper-lined { padding-left: 44px;
+    background-image: linear-gradient(90deg, transparent 28px, color-mix(in srgb, var(--rosewood) 45%, transparent) 28px 29.5px, transparent 29.5px), repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in srgb, var(--latte) 70%, transparent) 27px 28px); }
+  .ds-paper-lined .ds-staple { left: 10px !important; }
+  .cta .ds-card__title { margin-top: 120px; }
+  .cta .stampbox { right: 50%; margin-right: -56px; }
+  .cta .ds-sticker { position: relative; left: auto; bottom: auto; margin-top: 8px; }
+  .cta .ghostcta { font-size: 72px; }
+  .foot { justify-content: center; text-align: center; }
+  .foot nav { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .case .case-stamp { display: none; }
+  .case > .ds-card__body { padding-right: 0; }
+  .gallery { grid-template-columns: 1fr; gap: 52px; margin-top: 40px; }
+  .wall { --cols: 2; --gx: 16px; row-gap: 22px; }
+  .wall.wall--wide { --cols: 1; }
+  .lightbox .close { top: 8px; right: 8px; }
+  .gallery .wide { grid-column: auto; }
+  .gallery .tile .ds-num { font-size: 36px; left: -4px; }
+  .snap .ds-photo, .gallery .tall .snap .ds-photo { height: 220px; }
+  .gallery .snap .ds-photo { height: 400px; }
+  .intake .pair { grid-template-columns: 1fr; }
+  .lines li:nth-child(even) { padding-left: .8em; }
+}

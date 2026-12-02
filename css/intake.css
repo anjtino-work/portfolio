@@ -1,0 +1,48 @@
+/* ---------- Intake form ---------- */
+.intake { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.intake form, .intake-modal form { display: grid; gap: 18px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field > span, .field legend { font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--espresso); }
+.field small { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--mocha); }
+.field input, .field select, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: color-mix(in srgb, var(--cream) 70%, white); border: 1.5px solid var(--latte); border-radius: 4px; padding: 11px 12px; width: 100%; box-sizing: border-box; }
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid color-mix(in srgb, var(--rosewood) 45%, transparent); outline-offset: 1px; border-color: var(--rosewood); }
+fieldset.field { border: 0; padding: 0; margin: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.checks label { position: relative; cursor: pointer; }
+.checks input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.checks span { display: inline-block; font-size: 15px; padding: 7px 14px; border: 1.5px solid var(--espresso); border-radius: 999px; color: var(--espresso); background: var(--cream); transition: background .2s, color .2s; }
+.checks input:checked + span { background: var(--wine); border-color: var(--wine); color: var(--cream); }
+.checks input:focus-visible + span { outline: 3px solid var(--rosewood); outline-offset: 2px; }
+.submit { justify-self: start; margin-top: 6px; }
+.intake .note, .intake-modal .note { font-size: 13.5px; color: var(--mocha); margin: 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.intake aside { display: grid; gap: 24px; justify-items: center; }
+.intake aside .ds-sticky { max-width: 260px; }
+.intake aside .ds-check { font-size: 16px; }
+.formstate { display: none; }
+.formstate.is-on { display: block; }
+.formstate h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 40px; margin: 0 0 10px; color: var(--espresso); }
+.formstate p { font-size: 17px; line-height: 1.5; margin: 0 0 12px; }
+.formerror { color: var(--wine); font-weight: 700; margin: 0; }
+
+@media (max-width: 900px) { .intake { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 600px) { .pair { grid-template-columns: 1fr; } }
+
+/* ---------- Intake form pop-up (opened by every BOOK A CALL button) ---------- */
+.intake-modal { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: transparent; overflow: visible; color: var(--ink); }
+.intake-modal::backdrop { background: color-mix(in srgb, var(--espresso) 72%, transparent); }
+.intake-modal .ds-card { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box; padding: 34px 36px 30px; transform: none; }
+.intake-modal .ds-card__title { margin-bottom: 8px; }
+.intake-modal .sub { margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: var(--espresso); max-width: 560px; }
+.intake-modal .close { position: absolute; top: 14px; right: 16px; z-index: 5; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--wine); color: var(--cream); font-size: 24px; line-height: 1; cursor: pointer; }
+.intake-modal .close:focus-visible { outline: 3px solid var(--rosewood); outline-offset: 2px; }
+.intake-modal .later { margin: 14px 0 0; font-size: 14px; color: var(--mocha); }
+.intake-modal .later a { color: var(--wine); font-weight: 700; }
+html.modal-open { overflow: hidden; }
+@media (max-width: 600px) {
+  .intake-modal { width: calc(100vw - 20px); }
+  .intake-modal .ds-card { padding: 30px 18px 24px; }
+  .intake-modal .ds-card__title { font-size: 34px; padding-right: 40px; }
+}

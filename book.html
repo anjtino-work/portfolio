@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Call — Anj Tino</title>
+<meta name="description" content="Tell Anj Tino about your business and what you need help with, then book a discovery call.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/intake.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="ds-root"><div class="ds-frame ds-grain">
+
+  <header class="ds-card pagehead"><span class="ds-washi ds-washi--dots" style="left:-22px;top:70px;transform:rotate(-32deg)"></span><span class="ds-washi ds-washi--check" style="right:-30px;top:-10px;transform:rotate(30deg)"></span>
+    <nav class="ds-nav" aria-label="Pages"><a href="index.html">Home</a><a href="index.html#services">Services</a><a href="admin-works.html">Admin Works</a><a href="designs.html">Designs</a><a href="book.html" aria-current="page">Book a Call</a></nav>
+    <div class="stampbox"><span class="ds-stamp" style="--r:7deg"><span class="ds-stamp__inner">anj<small>your service</small></span></span></div>
+    <div class="titlewrap"><h1 class="title"><span class="ghost ds-outline" aria-hidden="true">Book a call</span>Book a call</h1></div><br>
+    <span class="ds-pill ds-pill--caps">Let’s connect!</span>
+    <p class="intro">Let’s work together to streamline your operations and help you focus on what matters most. Tell me a little about you below, then pick a time for our call.</p>
+    <div class="dunes" aria-hidden="true"><svg viewBox="0 0 1200 130" preserveAspectRatio="none"><path class="far" d="M0 60 L90 25 L170 50 L260 10 L360 45 L450 20 L560 55 L660 8 L770 42 L880 18 L990 50 L1090 15 L1200 40 L1200 130 L0 130Z"/><path class="mid" d="M0 90 L120 60 L210 80 L320 50 L430 88 L540 58 L650 92 L760 56 L860 84 L980 52 L1090 82 L1200 64 L1200 130 L0 130Z"/><path class="near" d="M0 118 L140 98 L250 112 L380 90 L500 116 L640 96 L760 118 L900 94 L1030 114 L1200 100 L1200 130 L0 130Z"/></svg></div>
+  </header>
+
+  <section class="ds-card ds-paper-grid ds-reveal" style="--tilt:.3deg"><span class="ds-fold"></span><span class="ds-washi ds-washi--stripe" style="left:40%;top:-4px;transform:rotate(2deg)"></span>
+    <h2 class="ds-card__title">Intake form</h2>
+    <div class="intake">
+      <div>
+        <form id="intake-form" novalidate>
+          <div class="pair">
+            <label class="field"><span>Your name *</span><input name="Name" autocomplete="name" required></label>
+            <label class="field"><span>Company</span><input name="Company" autocomplete="organization"></label>
+          </div>
+          <div class="pair">
+            <label class="field"><span>Work email *</span><input name="Email" type="email" autocomplete="email" required></label>
+            <label class="field"><span>Website or social <small>(optional)</small></span><input name="Website" autocomplete="url"></label>
+          </div>
+          <fieldset class="field"><legend>What are you most interested in?</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="Interested in" value="Services"><span>My services</span></label>
+              <label><input type="checkbox" name="Interested in" value="Pricing and packages"><span>Pricing and packages</span></label>
+              <label><input type="checkbox" name="Interested in" value="A 30-minute consult"><span>A 30-minute consult</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>What do you need help with?</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="Help with" value="Executive assistance"><span>Executive assistance</span></label>
+              <label><input type="checkbox" name="Help with" value="Operations management"><span>Operations</span></label>
+              <label><input type="checkbox" name="Help with" value="HR and recruitment"><span>HR &amp; recruitment</span></label>
+              <label><input type="checkbox" name="Help with" value="Research and lead generation"><span>Lead generation</span></label>
+              <label><input type="checkbox" name="Help with" value="Investor relations"><span>Investor relations</span></label>
+              <label><input type="checkbox" name="Help with" value="Social media management"><span>Social media</span></label>
+              <label><input type="checkbox" name="Help with" value="Creative and design"><span>Creative &amp; design</span></label>
+              <label><input type="checkbox" name="Help with" value="Light bookkeeping"><span>Bookkeeping</span></label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <label class="field"><span>Hours per week</span><select name="Hours per week"><option>Not sure yet</option><option>Under 10 hours</option><option>10–20 hours</option><option>20–30 hours</option><option>Full-time (40 hours)</option><option>One-off project</option></select></label>
+            <label class="field"><span>When would you like to start?</span><select name="Start"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Just exploring for now</option></select></label>
+          </div>
+          <label class="field"><span>Your time zone</span><input name="Time zone" placeholder="e.g. EST, PST, GMT+8"></label>
+          <label class="field"><span>Tell me about your business and what you need *</span><textarea name="Message" required placeholder="What does a typical week look like for you, and which tasks would you love to hand off?"></textarea></label>
+          <label class="field"><span>How did you hear about me?</span><select name="Heard from"><option value="">Choose one</option><option>LinkedIn</option><option>Instagram</option><option>Referral</option><option>Google</option><option>Other</option></select></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+          <button class="ds-btn submit" type="submit">Send my answers</button>
+          <p class="formerror" id="intake-error" role="alert"></p>
+          <p class="note">Your answers go straight to my email. I'll only use them to get back to you.</p>
+        </form>
+        <div class="formstate" id="intake-done" role="status">
+          <h3>Thank you!</h3>
+          <p>Your answers are on their way to me. The last step: pick a time that works for you for our discovery call.</p>
+          <a class="ds-btn" href="#" data-link="calendly">Pick a time</a>
+        </div>
+      </div>
+      <aside>
+        <div class="ds-sticky" style="--r:3deg"><span class="ds-hand">Prefer to talk first? Grab a time straight away ✓</span><p style="margin:12px 0 0"><a class="ds-btn ds-btn--sm" href="#" data-link="calendly">Open my calendar</a></p></div>
+        <div>
+          <p class="ds-tile__label" style="margin-bottom:8px">What happens next</p>
+          <ul class="ds-check"><li>I read your answers before we talk</li><li>We meet on a short discovery call</li><li>You get support tailored to your needs</li></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="ds-card cta ds-torn-top ds-reveal ds-grain" style="--tilt:-.5deg"><span class="ghostcta" aria-hidden="true">Say hi</span><span class="ds-card__more" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h2 class="ds-card__title" style="margin-top:0">Ready for the next level?</h2>
+    <p class="ds-card__body">Not ready for a call yet? Reach me wherever you're comfortable.</p>
+    <nav class="ds-social" aria-label="Social links">
+<a href="#" data-link="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+<a href="#" data-link="linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.5 2.3-2.5s2.2.9 2.2 2.5v3.5"/></svg></a>
+<a href="#" data-link="whatsapp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 8.6c.2-.4.5-.5.8-.4l.6 1.4-.6.8c.5 1.1 1.4 2 2.5 2.5l.8-.6 1.4.6c.1.3 0 .7-.4.9-1.6.9-5.6-2.9-5.1-5.2z"/></svg></a>
+<a href="#" data-link="email" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a></nav>
+  </section>
+
+  <footer class="foot"><span>© Anj Tino · Your service</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="admin-works.html">Admin Works</a><a href="designs.html">Designs</a><a href="book.html">Book a Call</a></nav></footer>
+
+</div>
+<script src="js/site.js"></script>
+</body></html>
